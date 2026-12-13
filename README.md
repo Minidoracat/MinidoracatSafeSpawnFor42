@@ -1,8 +1,6 @@
 # Minidoracat Safe Spawn（安全重生保護）
 
-Project Zomboid **Build 42** 安全重生保護模組。玩家登入或重生時獲得暫時的幽靈（ghost / invisible）保護，緩衝期間殭屍不會攻擊；管理員可透過右鍵選單即時切換隱形。所有功能由沙盒選項開關。
-
-> 開發者 / AI agent 請先讀 [AGENTS.md](AGENTS.md)：完整知識庫（架構、初始化流程、慣例、已知問題、版本發布流程、42.20.2 相容性稽核）。
+Project Zomboid **Build 42** 安全重生保護模組。登入或重生後，暫時解除殭屍對你的鎖定，讓你有時間離開出生點。多人遊戲只影響由你這端模擬的殭屍，不會將你從其他電腦的畫面隱藏。保護不是無敵，附近有其他玩家時仍可能受傷。
 
 ## MOD 資訊
 
@@ -25,9 +23,10 @@ Project Zomboid **Build 42** 安全重生保護模組。玩家登入或重生時
 - **舊角色次數上限**：服主可限制回歸角色在一段時間內拿到幾次登入保護（多人遊戲，預設不限制），防止反覆上下線搜刮
 - **視覺回饋**：保護期間玩家呈半透明（alpha 0.5）
 - **倒數提示**：以 HaloNote 顯示剩餘保護時間（不發出聲音吸引殭屍）
-- **管理員工具**：管理員右鍵選單可即時切換隱形、查看保護狀態
-- **多人連線**：完整支援專用伺服器與多人遊戲
-- **多語系**：English (EN)、繁體中文 (CH)、簡體中文 (CN)、日本語 (JP)
+- **管理員工具**：右鍵選單可切換本人隱形、查看保護狀態。42.23 中，關閉本人隱形不會取消別人授予的隱形
+- **單人遊戲**：42.23 和未開除錯模式的 42.22.2 只持續清除殭屍對你的鎖定，殭屍仍可能靠近
+- **分割畫面**：每個位置各自倒數。多人遊戲的登入次數按主帳號和位置分開計算，改名不會重設次數。同一台電腦上的其他玩家在保護期間可能看不到你
+- **多語系**：含繁體中文、簡體中文、英文、日文等 12 種語言
 
 ## 沙盒選項
 
@@ -41,7 +40,14 @@ Project Zomboid **Build 42** 安全重生保護模組。玩家登入或重生時
 
 ## 安裝
 
-從 Steam Workshop 訂閱：[Minidoracat Safe Spawn](https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664)，並在遊戲的 Mods 選單中啟用。專用伺服器請將 `MinidoracatSafeSpawn` 加入 `Mods=` 與 `WorkshopItems=` 設定。
+從 Steam Workshop 訂閱：[Minidoracat Safe Spawn](https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664)，並在遊戲的 Mods 選單中啟用。專用伺服器和玩家須使用相同版本的模組。只裝本模組時的伺服器設定如下；已有其他模組時，用分號接在各自清單末端，保留原有項目。
+
+```ini
+WorkshopItems=3653490664
+Mods=\MinidoracatSafeSpawn
+```
+
+重登次數由伺服器隨世界存檔保存。更新時沿用原世界即可，不必搬移或建立 Lua 檔案。
 
 ## 本地開發
 
@@ -61,14 +67,12 @@ MOD/MinidoracatSafeSpawn/Contents/mods/MinidoracatSafeSpawn/42/   # PZ 模組根
 └── media/lua/
     ├── client/SafeSpawnMain.lua                                  # 客戶端主邏輯
     ├── server/SafeSpawnServer.lua                                # 伺服器端命令處理
-    └── shared/Translate/{EN,CH,CN}/{Sandbox,UI}.json            # 三語翻譯
+    └── shared/Translate/<語系>/{Sandbox,UI}.json                 # 沙盒與介面翻譯
 ```
-
-完整結構與檔案說明見 [AGENTS.md](AGENTS.md)。
 
 ## 版本發布
 
-發布新版本須同步更新 7 個檔案（兩個 `mod.info` + `workshop.txt` + `STEAM_DESCRIPTION.md` + `STEAM_DESCRIPTION_EN.md` + `README.md` + `CHANGELOG.md`），並以 `scripts/gen_steam_changelog.py` 產生 `STEAM_CHANGELOG.md`。詳細流程見 [AGENTS.md](AGENTS.md) 的「版本發布流程」。更新紀錄見 [CHANGELOG.md](CHANGELOG.md)。
+版本資訊見兩份 `mod.info`，更新紀錄見 [CHANGELOG.md](CHANGELOG.md)。Workshop 簡介的語言與來源見 `scripts/workshop_publish.json`，繁中簡介也要同步至 `MOD/MinidoracatSafeSpawn/workshop.txt`。
 
 ## 致謝
 

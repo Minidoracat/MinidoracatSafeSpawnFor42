@@ -25,8 +25,10 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [*] [b]Start[/b]: turns on automatically when you log in (load a save or join a server) and when you respawn as a new character after dying. It does not turn on if "Enable Ghost on Spawn" is off.
 [*] [b]End[/b]: ends automatically when the countdown reaches 0; "Spawn protection ended" appears overhead and the transparency goes away.
 [*] [b]Death[/b]: dying clears all protection state, and your new character gets a fresh protection period.
+[*] [b]Split screen[/b]: each local player gets a separate countdown. The server tracks login limits separately for each split-screen slot on the primary account. Changing a display name won't reset the limit or use up another player's allowance.
 [*] [b]Limit[/b]: the server owner can limit how many times a returning character gets login protection within a set period (multiplayer only; no limit by default). When a login does get protection, the countdown text gets a second line, "Spawn protection uses left: X (+1 at HH:MM)", where HH:MM is the time on your computer's clock. Once the limit is used up, you get no protection for that login and "Spawn protection limit reached. Available again at HH:MM (in about N min)" appears overhead. New characters and respawns after death aren't affected.
-[*] [b]Already invisible[/b]: if your character is already invisible when you log in or respawn (for example, an admin turned it on in the vanilla admin panel) and your role is allowed to be invisible, protection doesn't start and there's no countdown. Your invisibility stays as it is, with a one-time "Invisibility ENABLED" note overhead.
+[*] [b]Already invisible[/b]: if you have permission and already turned invisibility on, or an admin granted it to you in 42.23 multiplayer, you keep it at login. No countdown starts and no protection use is spent.
+[*] [b]42.22.2 multiplayer[/b]: when spawn protection is enabled, logging in or respawning clears any previous invisibility if you can't turn it on yourself. This includes admin grants. Ask an admin to grant it again after you join if needed.
 [/list]
 [h3]New vs. returning characters[/h3]
 [table]
@@ -42,10 +44,10 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 === 🧰 While you're protected
 [h3]What zombies do[/h3]
 [list]
-[*] [b]Can't see or hear you[/b]: zombies can't see you or hear your footsteps and won't attack, so they no longer walk up to you.
+[*] [b]Multiplayer stealth[/b]: protection reduces the risk of zombies spotting you or hearing your footsteps. Use the countdown to get away from the horde.
 [*] [b]Targets cleared[/b]: any zombie that targets you keeps losing its target.
 [*] [b]Multiplayer[/b]: these effects apply to zombies simulated by your own game, which usually includes the ones around your spawn point. See "Known limitations" for the exceptions.
-[*] [b]Only in your own game[/b]: other players always see you moving normally, and that includes admins.
+[*] [b]Only in your own game[/b]: spawn protection doesn't hide you or freeze your movement on other computers. In split-screen multiplayer, other players on the same computer may not see you until protection ends.
 [/list]
 [h3]Countdown hints[/h3]
 [list]
@@ -73,7 +75,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [/list]
 [h3]With the vanilla admin panel[/h3]
 [list]
-[*] If you open the vanilla admin panel while protected, "Invisible" shows as checked (that's the protection); saving the panel then turns invisibility on for real.
+[*] 42.23: the vanilla panel and right-click menu control only your own invisibility. Saving the panel won't make spawn protection permanent. If another admin also granted you invisibility, you stay invisible until an admin revokes the grant, even if your own switch is off.
+[*] 42.22.2: "Invisible" appears checked if you open the vanilla panel while protected. Uncheck it before saving if you don't want to stay invisible.
 [/list]
 === ⚙️ Sandbox options
 [list]
@@ -94,8 +97,8 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 === ⚠️ Known limitations
 [list]
 [*] [b]Other players nearby[/b]: in multiplayer, if another player is right next to your spawn point, zombies simulated by their game aren't affected by your protection and may still notice and attack you. This is an engine limitation: protection state isn't synced to other players' games.
-[*] [b]Weaker in singleplayer[/b]: in singleplayer without -debug, the game doesn't allow the invisibility state to be set, so protection only clears zombies' targets on you; zombies may still see you and come closer.
-[*] [b]Movement traits[/b]: while protected, your character briefly has vanilla invisibility movement traits, such as no slowdown from terrain or trees and no collision with other characters.
+[*] [b]Weaker in singleplayer[/b]: in 42.23, protection only clears zombie targets and leaves your saved invisibility settings alone. In 42.22.2 without debug mode it also only clears targets. Zombies can still see you and approach.
+[*] [b]Movement traits[/b]: only protection that makes you invisible lets you temporarily ignore terrain and tree slowdown and pass through other characters. Clearing zombie targets alone in singleplayer doesn't change movement.
 [/list]
 === ❓ FAQ
 [h3]I still get bitten or attacked during protection?[/h3]
@@ -130,7 +133,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [list]
 [*] The server owner turned on "Veteran Ghost Limit": a returning character only gets protection for a few logins within a set period, and once that's used up, the login gets no protection.
 [*] The HH:MM in the overhead text is the time on your computer's clock. Log in after that and you'll be protected again.
-[*] Reconnecting after a disconnect counts as a login and uses one up.
+[*] Reconnecting counts as a login. A use is spent as soon as the server approves it, even if you disconnect or die before the reply arrives.
 [*] New characters and respawns after death aren't affected by this limit.
 [*] Your character still looks see-through: that's the game's own connection buffer, not this mod's protection. It clears as soon as you take a step, or about 15 seconds after logging in.
 [/list]
