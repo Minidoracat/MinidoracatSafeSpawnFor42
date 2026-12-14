@@ -62,67 +62,18 @@ local function onClaim(player, seq)
         .. " " .. #mine .. "/" .. limit .. (granted and "" or " wait=" .. waitMinutes .. "m"))
 end
 
--- compat-4222: 穩定後刪首次連線快照校正。以物件去重，登入後的重授不可再清。
-local initial, checkInitial
-if getModStorage == nil and isServer() then
-    initial = {}
-    local tracked = 0
-    checkInitial = function(p)
-        if initial[p] ~= nil then return end
-        tracked = tracked + 1
-        initial[p] = false
-        local vars = SandboxVars and SandboxVars.MinidoracatSafeSpawn
-        if vars and vars.EnableGhostOnSpawn == false then return end
-        if not p:isInvisible() then return end
-        pcall(function() p:setInvisible(true) end) -- 單參數：保留有權者，無權者清回 false
-        if p:isInvisible() then return end
-        initial[p] = true
-        print("[MinidoracatSafeSpawn] Server: cleanup " .. tostring(p:getUsername()) .. " before=true after=false")
-        sendServerCommand("MinidoracatSafeSpawn", "cleanup", { id = p:getOnlineID() })
-    end
-
-    local function checkConnections()
-        local players = getOnlinePlayers()
-        local count = players:size()
-        for i = 0, count - 1 do checkInitial(players:get(i)) end
-        if tracked > count then
-            local live = {}
-            for i = 0, count - 1 do
-                local p = players:get(i)
-                live[p] = initial[p]
-            end
-            initial = live
-            tracked = count
-        end
-    end
-    Events.OnServerStarted.Add(function() Events.OnTickEvenPaused.Add(checkConnections) end)
-end
-
 local function onClientCommand(module, command, player, args)
     if module ~= "MinidoracatSafeSpawn" then return end
     if not player then return end
     local seq = type(args) == "table" and type(args.seq) == "number" and args.seq or nil
-    -- compat-4222: 穩定後刪。封包可早於首次 OnTickEvenPaused，不能把未校正的快照回傳給本人。
-    if checkInitial and (command == "claim" or command == "restore") then checkInitial(player) end
     if command == "claim" then
         onClaim(player, seq)
         return
     end
-    -- compat-4222: 穩定後刪旁觀者校正。只允許確認曾清理且仍可見的角色，不接受任何旗標寫入。
-    if initial and command == "confirmClear" and seq and type(args.id) == "number"
-        and args.id >= 0 and args.id <= 32767 and args.id % 1 == 0 then
-        local target = getPlayerByOnlineID(args.id)
-        local clear = target and initial[target] and not target:isInvisible()
-        sendServerCommand(player, "MinidoracatSafeSpawn", command,
-            { seq = seq, id = args.id, clear = clear == true })
-        return
-    end
     if command ~= "restore" then return end
 
-    local reply = { seq = seq, invisible = player:isInvisible() }
-    if getModStorage ~= nil then
-        reply.extraInvisible = player:isExtraInfoFlagSet(CheatType.INVISIBLE)
-    end
+    local reply = { seq = seq, invisible = player:isInvisible(),
+        extraInvisible = player:isExtraInfoFlagSet(CheatType.INVISIBLE) }
     sendServerCommand(player, "MinidoracatSafeSpawn", command, reply)
     print("[MinidoracatSafeSpawn] Server: " .. command .. " " .. tostring(player:getUsername())
         .. " invisible=" .. tostring(reply.invisible))

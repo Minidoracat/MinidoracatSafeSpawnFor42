@@ -38,8 +38,8 @@ end
 
 --- 有沒有隱形權限（ToggleInvisibleHimself）：管理員選單與「本來就隱形就不跑保護」共用。
 --- 單機沒有 role：Roles 只在伺服器初始化，IsoPlayer.role 取 Roles.getDefaultForNewUser() 是 nil
---- （IsoPlayer.java:332、Roles.java:95-97，42.22.2）。nil 要自己判，不能靠外層 pcall：Kahlua 在 pcall
---- 接住之前就把錯誤記進錯誤清單（KahluaThread.java:894-897），玩家右下角照樣看到報錯。
+--- （IsoPlayer.java:337、Roles.java:97-99，42.23.0）。nil 要自己判，不能靠外層 pcall：Kahlua 在 pcall
+--- 接住之前就把錯誤記進錯誤清單（KahluaThread.java:878-881），玩家右下角照樣看到報錯。
 --- @param player IsoPlayer
 --- @return boolean
 local function hasInvisibleCapability(player)
@@ -62,12 +62,9 @@ end
 -- Global Variables
 -- ============================================================================
 
-local separateFlags = getModStorage ~= nil
 local slots = {}  -- 每個本機位置有獨立的角色、倒數和待回覆指令
 local requestId = 0  -- 同一連線的角色共用 OnServerCommand
 local gameStarted = false
--- compat-4222: 穩定後刪舊版旁觀者校正。
-local peerChecks = {}
 local NEW_CHAR_HOURS = 0.1
 
 -- 保留原有探針讀取的狀態；角色相關數值代表第 0 槽。
@@ -103,22 +100,6 @@ local function setAdminState(s, value)
     if s.index == 0 then adminGhostToggle = value end
 end
 
--- compat-4222: 穩定後刪。通知和原版握手不保證同序；只查當次物件，不憑 ID 寫旗標。
-local function requestPeer(id, check)
-    local p = getPlayerByOnlineID(id)
-    local observer = getPlayer()
-    check.retryAt = nil
-    if not p or (check.player and check.player ~= p) or p:isLocalPlayer() then
-        peerChecks[id] = nil
-        return
-    end
-    check.player = p
-    if not observer or not p:isInvisible() then return end
-    requestId = requestId + 1
-    check.seq = requestId
-    sendClientCommand(observer, "MinidoracatSafeSpawn", "confirmClear", { id = id, seq = requestId })
-end
-
 local function reconcileGhostState()
     spawnProtectActive = slots[0] ~= nil and slots[0].active
     enterGhost = spawnProtectActive
@@ -126,31 +107,19 @@ local function reconcileGhostState()
     for _, s in pairs(slots) do
         if s.active or s.retryAt then active = true; break end
     end
-    -- compat-4222: 穩定後刪旁觀者重查。
-    for _, check in pairs(peerChecks) do
-        if check.retryAt then active = true; break end
-    end
     if active == isOnTickRegistered then return end
     if active then Events.OnTick.Add(OnGhostTick) else Events.OnTick.Remove(OnGhostTick) end
     isOnTickRegistered = active
 end
 
 local function ownInvisible(player)
-    -- compat-4222: 穩定後刪單層讀取，保留本人開關。
-    if not separateFlags then return player:isInvisible() end
     return player:isCheatSet(CheatType.INVISIBLE)
 end
 
--- 42.23 的額外旗標只由伺服器下發；本人開關會被原版面板送回，不能拿來做暫時保護。
+-- 額外旗標只由伺服器下發；本人開關會被原版面板送回，不能拿來做暫時保護。
 local function applyOverlay(s)
     local player = s.player
-    -- compat-4222: 穩定後刪兩參數覆蓋，保留多人本機額外層。
-    if not separateFlags then
-        player:setInvisible(true, true)
-        return not isClient() or player:isInvisible()
-    end
     if not isClient() then return true end -- 單機會存本機角色，僅清目標
-    if not player.setExtraInfoFlag then return false end
     if not player:isExtraInfoFlagSet(CheatType.INVISIBLE) then
         player:setExtraInfoFlag(CheatType.INVISIBLE, true)
         s.borrowedExtra = true
@@ -161,10 +130,7 @@ end
 -- 先撤本輪借用的旗標，不讓延遲或遺失的回覆延長保護。死亡、斷線不索取真值。
 local function releaseOverlay(s, askServer)
     local player = s.player
-    -- compat-4222: 穩定後刪單層還原，保留只歸還借用的額外層。
-    if not separateFlags then
-        pcall(function() player:setInvisible(s.admin) end)
-    elseif s.borrowedExtra then
+    if s.borrowedExtra then
         pcall(function() player:setExtraInfoFlag(CheatType.INVISIBLE, false) end)
         s.borrowedExtra = false
     else
@@ -202,7 +168,6 @@ local function onDisconnect()
         if s.endMs then releaseOverlay(s, false) end
     end
     slots = {}
-    peerChecks = {}
     gameStarted = false
     adminGhostToggle = false
     reconcileGhostState()
@@ -220,7 +185,7 @@ local function tickPlayer(s, now)
         if not ready(s) or s.waitingFor == "claim" then return end
         local ok, own, capable, granted = pcall(function()
             return ownInvisible(curPlayer), hasInvisibleCapability(curPlayer),
-                separateFlags and isClient() and curPlayer:isExtraInfoFlagSet(CheatType.INVISIBLE)
+                isClient() and curPlayer:isExtraInfoFlagSet(CheatType.INVISIBLE)
         end)
         setAdminState(s, ok and own and capable or false)
         if s.admin or granted == true then
@@ -231,10 +196,6 @@ local function tickPlayer(s, now)
             return
         end
         if not s.duration then
-            -- compat-4222: 穩定後刪本機舊外洩清理；伺服器獨立判斷，不送可能晚到的寫入請求。
-            if not separateFlags and ok and own and not capable and isClient() then
-                pcall(function() curPlayer:setInvisible(false) end)
-            end
             -- 分割畫面的 OnCreatePlayer 早於 ConnectedPacket 寫入存活時數。
             local read, hours = pcall(function() return curPlayer:getHoursSurvived() end)
             if not read or not hours then
@@ -288,7 +249,7 @@ local function tickPlayer(s, now)
 
     pcall(function() curPlayer:setAlpha(s.index, 0.5) end)
 
-    -- 只清除正鎖定本玩家的目標。42.23 單機和 42.22.2 非除錯單機只靠這層保護。
+    -- 只清除正鎖定本玩家的目標。單機只靠這層保護。
     -- 不對整個 cell 的每隻殭屍呼叫 setTarget(nil)：效果相同，但避免每 tick 對大量無關殭屍
     -- 呼叫 setTarget 並觸發 networkAi.extraUpdate。
     pcall(function()
@@ -307,14 +268,6 @@ end
 
 OnGhostTick = function()
     local now = getTimestampMs()
-    -- compat-4222: 穩定後刪。等一秒沒有原版更新才重查，每幀最多一人，不在走訪中繼續刪鍵。
-    for id, check in pairs(peerChecks) do
-        if check.retryAt and now >= check.retryAt then
-            if check.player then requestPeer(id, check) else peerChecks[id] = nil end
-            reconcileGhostState()
-            break
-        end
-    end
     for _, s in pairs(slots) do
         if s.active then
             tickPlayer(s, now)
@@ -354,11 +307,6 @@ end
 -- ============================================================================
 
 local function menuInvisible(player)
-    -- compat-4222: 穩定後刪保護中的快取，保留本人開關讀取。
-    if not separateFlags then
-        local s = slots[player:getPlayerNum()]
-        if s and s.player == player and s.active then return s.admin end
-    end
     local ok, inv = pcall(ownInvisible, player)
     return ok and inv == true
 end
@@ -435,81 +383,16 @@ end
 -- 原版同步與 Lua 回覆不保證同序，且 RefreshCheats 不指出是哪位玩家。
 local function onRefreshCheats()
     local quietAt = getTimestampMs() + 1000
-    -- compat-4222: 穩定後刪。原版 forced 快照可能比第一次校正還晚到。
-    for _, check in pairs(peerChecks) do
-        if check.player then
-            check.seq = nil
-            if not check.player:isInvisible() then
-                check.granted = false
-                check.retryAt = nil
-            elseif not check.granted then
-                check.retryAt = quietAt
-            end
-        end
-    end
     for _, s in pairs(slots) do
         if s.waitingFor == "restore" then s.refreshPending = true end
         if s.retryAt then s.retryAt = quietAt end
-        -- compat-4222: 穩定後刪本人單層校正，保留額外層的選單狀態。
-        if not separateFlags and s.verified ~= nil and not s.waitingFor and ready(s) then
-            if s.player:isInvisible() ~= s.verified then s.retryAt = quietAt end
-        elseif separateFlags and ready(s) then
-            setAdminState(s, menuInvisible(s.player))
-        end
+        if ready(s) then setAdminState(s, menuInvisible(s.player)) end
     end
     reconcileGhostState()
-end
-
--- compat-4222: 穩定後刪。Connected 登錄或離線才重新配對，不把舊回覆交給重用同一 ID 的人。
-local function onRosterChanged()
-    local now = getTimestampMs()
-    for id, check in pairs(peerChecks) do
-        local p = getPlayerByOnlineID(id)
-        if check.player ~= p then
-            -- 通知也可能比上一個角色的離線封包早；期限內只保留重查資格。
-            check.player = now < check.bindUntil and p or nil
-            check.seq = nil
-            check.granted = false
-            check.retryAt = check.player and now or check.bindUntil
-        end
-    end
-    reconcileGhostState()
-end
-
--- compat-4222: 穩定後刪旁觀者校正。廣播只要求重查，不拿延遲的訊息直接覆蓋原版授予。
-local function checkRemote(command, args)
-    local id = args.id
-    if type(id) ~= "number" then return end
-    local p = getPlayerByOnlineID(id)
-    if command == "cleanup" then
-        local check = { bindUntil = getTimestampMs() + 30000 }
-        peerChecks[id] = check
-        if p then
-            requestPeer(id, check)
-        else
-            check.retryAt = check.bindUntil
-        end
-        reconcileGhostState()
-        return
-    end
-    local check = peerChecks[id]
-    if not check or not check.seq or check.seq ~= args.seq then return end
-    check.seq = nil
-    if not p or check.player ~= p or p:isLocalPlayer() then
-        peerChecks[id] = nil
-        return
-    end
-    check.granted = not args.clear
-    if args.clear then pcall(function() p:setInvisible(false) end) end
 end
 
 local function OnServerCommand(module, command, args)
     if module ~= "MinidoracatSafeSpawn" or type(args) ~= "table" then return end
-    -- compat-4222: 穩定後刪舊版旁觀者通知，保留一般序號核對。
-    if not separateFlags and (command == "cleanup" or command == "confirmClear") then
-        checkRemote(command, args)
-        return
-    end
     if type(args.seq) ~= "number" then return end
     local s
     for _, candidate in pairs(slots) do
@@ -534,8 +417,6 @@ local function OnServerCommand(module, command, args)
         -- 拒：只撤本槽。伺服器找不到主帳號時沒有額度時間，不能顯示為次數用完。
         s.active = false
         reconcileGhostState()
-        -- compat-4222: 穩定後刪。拒絕時不會走到期流程，也要還原首次 tick 前的重授或其後晚到的快照。
-        if not separateFlags then request(s, "restore") end
         if not args.waitMinutes then
             print("[MinidoracatSafeSpawn] WARN: claim denied without a refill time")
             return
@@ -554,14 +435,8 @@ local function OnServerCommand(module, command, args)
         reconcileGhostState()
         return
     end
-    -- compat-4222: 穩定後刪單層還原，保留額外層校正。本人變更一律由原版同步。
-    if not separateFlags then
-        local ok, capable = pcall(hasInvisibleCapability, player)
-        setAdminState(s, ok and capable and args.invisible == true)
-        if ok and not capable then s.verified = args.invisible == true end
-        -- 42.22 管理員也能授予無本人權限的角色，這裡只能套伺服器回傳的值。
-        pcall(function() player:setInvisible(args.invisible == true, true) end)
-    elseif type(args.extraInvisible) == "boolean" then
+    -- 只校正額外層；本人變更一律由原版同步。
+    if type(args.extraInvisible) == "boolean" then
         setAdminState(s, menuInvisible(player))
         pcall(function() player:setExtraInfoFlag(CheatType.INVISIBLE, args.extraInvisible) end)
     end
@@ -580,8 +455,6 @@ Events.OnCreatePlayer.Add(onCreatePlayer)
 Events.OnCoopJoinFailed.Add(clearProtection)
 Events.OnPlayerDeath.Add(OnPlayerDeath)
 Events.OnDisconnect.Add(onDisconnect)
--- compat-4222: 穩定後刪舊版名單事件。
-if not separateFlags then Events.OnMiniScoreboardUpdate.Add(onRosterChanged) end
 Events.RefreshCheats.Add(onRefreshCheats)
 Events.OnServerCommand.Add(OnServerCommand)
 

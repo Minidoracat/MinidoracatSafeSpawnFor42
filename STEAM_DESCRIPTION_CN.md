@@ -8,7 +8,7 @@
 [h2]📦 需要安装[/h2]
 [list]
 [*] 不需要其他 MOD；单人与多人皆可用，多人游戏需要服务器启用本 MOD
-[*] 支持版本: Build 42.16.1+
+[*] 支持版本: Build 42.23.0+
 [*] [b]中途加入／移除：[/b]都可以
 [*] [b]界面语言：[/b]繁體中文、简体中文、English、日本語、한국어、Русский、Español、Português、Türkçe、Français、Polski、Deutsch（翻译有问题请反馈）
 [/list]

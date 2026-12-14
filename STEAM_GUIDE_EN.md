@@ -27,8 +27,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [*] [b]Death[/b]: dying clears all protection state, and your new character gets a fresh protection period.
 [*] [b]Split screen[/b]: each local player gets a separate countdown. The server tracks login limits separately for each split-screen slot on the primary account. Changing a display name won't reset the limit or use up another player's allowance.
 [*] [b]Limit[/b]: the server owner can limit how many times a returning character gets login protection within a set period (multiplayer only; no limit by default). When a login does get protection, the countdown text gets a second line, "Spawn protection uses left: X (+1 at HH:MM)", where HH:MM is the time on your computer's clock. Once the limit is used up, you get no protection for that login and "Spawn protection limit reached. Available again at HH:MM (in about N min)" appears overhead. New characters and respawns after death aren't affected.
-[*] [b]Already invisible[/b]: if you have permission and already turned invisibility on, or an admin granted it to you in 42.23 multiplayer, you keep it at login. No countdown starts and no protection use is spent.
-[*] [b]42.22.2 multiplayer[/b]: when spawn protection is enabled, logging in or respawning clears any previous invisibility if you can't turn it on yourself. This includes admin grants. Ask an admin to grant it again after you join if needed.
+[*] [b]Already invisible[/b]: if you have permission and already turned invisibility on, or an admin granted it to you in multiplayer, you keep it at login. No countdown starts and no protection use is spent.
 [/list]
 [h3]New vs. returning characters[/h3]
 [table]
@@ -75,8 +74,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [/list]
 [h3]With the vanilla admin panel[/h3]
 [list]
-[*] 42.23: the vanilla panel and right-click menu control only your own invisibility. Saving the panel won't make spawn protection permanent. If another admin also granted you invisibility, you stay invisible until an admin revokes the grant, even if your own switch is off.
-[*] 42.22.2: "Invisible" appears checked if you open the vanilla panel while protected. Uncheck it before saving if you don't want to stay invisible.
+[*] The vanilla panel and right-click menu control only your own invisibility. Saving the panel won't make spawn protection permanent. If another admin also granted you invisibility, you stay invisible until an admin revokes the grant, even if your own switch is off.
 [/list]
 === ⚙️ Sandbox options
 [list]
@@ -97,7 +95,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 === ⚠️ Known limitations
 [list]
 [*] [b]Other players nearby[/b]: in multiplayer, if another player is right next to your spawn point, zombies simulated by their game aren't affected by your protection and may still notice and attack you. This is an engine limitation: protection state isn't synced to other players' games.
-[*] [b]Weaker in singleplayer[/b]: in 42.23, protection only clears zombie targets and leaves your saved invisibility settings alone. In 42.22.2 without debug mode it also only clears targets. Zombies can still see you and approach.
+[*] [b]Weaker in singleplayer[/b]: protection only clears zombie targets and leaves your saved invisibility settings alone. Zombies can still see you and approach.
 [*] [b]Movement traits[/b]: only protection that makes you invisible lets you temporarily ignore terrain and tree slowdown and pass through other characters. Clearing zombie targets alone in singleplayer doesn't change movement.
 [/list]
 === ❓ FAQ
