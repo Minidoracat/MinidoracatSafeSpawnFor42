@@ -48,7 +48,7 @@ local function hasInvisibleCapability(player)
 end
 
 --- 現在起 sec 秒後，玩家電腦時鐘上的時間（HH:MM），進位到整分：顯示的時間到了就一定已經恢復。
---- 本機時區從 getHourMinute() 拿（Calendar.getInstance()，LuaManager.java:1572-1578）；Kahlua 的 os.date
+--- 本機時區從 getHourMinute() 拿（Calendar.getInstance()，LuaManager.java:1677-1683，42.23.0）；Kahlua 的 os.date
 --- 固定用 UTC（OsLib.java:331）。秒數取 getTimestamp()：時區偏移都是整分，秒位跟本機相同。
 --- @param sec number
 --- @return string

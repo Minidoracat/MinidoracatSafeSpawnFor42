@@ -8,7 +8,7 @@
 MOD 本體（Steam Workshop）：
 https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [list]
-[*] [b]需要的版本[/b]：Build 42.16.1 以上，不需要其他 MOD。
+[*] [b]需要的版本[/b]：Build 42.23.0 以上，不需要其他 MOD。
 [*] [b]適用模式[/b]：單人、多人與專用伺服器皆可用；多人遊戲需要伺服器啟用本 MOD。
 [*] [b]誰受保護[/b]：所有玩家都適用，不需要管理員權限。
 [*] [b]介面語言[/b]：繁體中文、简体中文、English、日本語、한국어、Русский、Español、Português、Türkçe、Français、Polski、Deutsch（翻譯有問題請回報）。

@@ -8,7 +8,7 @@
 The mod on Steam Workshop:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [list]
-[*] [b]Requirements[/b]: Build 42.16.1+, no other mods.
+[*] [b]Requirements[/b]: Build 42.23.0+, no other mods.
 [*] [b]Game modes[/b]: singleplayer, multiplayer and dedicated servers; in multiplayer the server must enable this mod.
 [*] [b]Who's protected[/b]: every player; no admin privileges needed.
 [*] [b]Languages[/b]: Traditional Chinese, Simplified Chinese, English, Japanese, Korean, Russian, Spanish, Portuguese, Turkish, French, Polish, German (please report any translation issues).

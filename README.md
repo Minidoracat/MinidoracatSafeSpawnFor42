@@ -97,11 +97,11 @@ uv run --no-project python -B scripts/publish_workshop.py --mode all --dry-run  
 
 本專案以 [MIT License](LICENSE) 釋出，copyright 2026 Minidoracat。
 
-MIT 覆蓋 Minidoracat 自有著作（MOD 程式碼與資料定義、`scripts/` 工具、專案文件，
-以及依自訂提示詞產製的原創概念封面美術 `preview.png`／`poster.png`／`workshop/preview.gif`）。
+MIT 覆蓋 Minidoracat 自有著作（MOD 程式碼與資料定義、`scripts/` 工具、專案文件）。
 下列內容不在 MIT 範圍，完整界定見 [NOTICE](NOTICE)：
 
 - **Project Zomboid** 引擎、API、遊戲素材與商標屬 The Indie Stone；Steamworks API 屬 Valve，兩者皆不隨本專案散布。
+- **封面** `preview.png`／`poster.png`／`workshop/preview.gif` 是實機畫面，畫面中的遊戲素材屬 The Indie Stone，不以 MIT 授權。
 - **移植來源** Steam Workshop id 2772690680「无敌2.0 GhostAfterDeath」（Workshop 擁有者：多罗猫；
   本專案程式碼內沿用的署名為「xk」）—— 該作品未找到任何可覆蓋再散布的授權聲明，
   本專案不對其原始著作主張任何授權；現行程式碼已大幅改寫，MIT 僅就改寫部分主張權利。
