@@ -1,46 +1,46 @@
-[h1]🛡️ Minidoracat Safe Spawn[/h1]
-[h3]By Minidoracat[/h3]
+[b]ログインやリスポーンの直後は保護つき。ゾンビの群れから落ち着いて離れられます。[/b]
+自動で始まり、自動で終わります。残り秒数は頭上に表示されます。
 
-[hr][/hr]
+[img]https://images.steamusercontent.com/ugc/9958249178472819506/7EC9D80971E77225F2A0926B6C94FC815B6CB9F3/[/img]
+[i]マルチプレイでのプレイ映像です。カウントダウン中は、そばに来たゾンビも攻撃していません。[/i]
 
-ログインまたはリスポーン時に短時間の透明保護が自動で付与され、キャラクターを落ち着いて操作し、危険なスポーン地点から安全に離れられます。
+必須：他の MOD は不要｜シングル・マルチ両対応（マルチはサーバーに導入）｜途中追加・削除どちらも可能
 
-[h2]📦 必要なもの[/h2]
-[list]
-[*] 前提 MOD は不要です。シングル・マルチ両対応で、マルチではサーバー側で本 MOD を有効にしてください
-[*] 対応バージョン: Build 42.23.0+
-[*] [b]途中追加・削除：[/b]どちらも可能
-[*] [b]対応言語：[/b]繁體中文、简体中文、English、日本語、한국어、Русский、Español、Português、Türkçe、Français、Polski、Deutsch（翻訳の問題はお知らせください）
-[/list]
+[h2]✨ 3つのポイント[/h2]
+[h3]動けるようになってからカウント開始[/h3]
+ロードや接続の時間では減りません。サーバーの時間の進みが速くても短くなりません。ただし無敵ではないので、カウントダウン中に群れから離れましょう。
 
-[h2]✨ 主な機能[/h2]
-[list]
-[*] [b]自動で保護[/b]：ログイン・リスポーン時に自動で有効化し、カウントダウン終了で解除されます
-[*] [b]追跡を解除[/b]：あなたを狙うゾンビのターゲットを繰り返し解除します。マルチプレイでは自分の端末で処理するゾンビにのみ有効です
-[*] [b]現実時間のカウントダウン[/b]：サーバーの時間の速さに左右されず、ロード完了後に開始します
-[*] [b]新規キャラは長めに保護[/b]：どちらの保護時間もサンドボックスオプションで調整できます
-[*] [b]再ログイン回数の制限[/b]：サーバー管理者は既存キャラの保護回数を一定時間ごとに制限できます
-[*] [b]わかりやすい表示[/b]：キャラクターが半透明になり、頭上テキストで残り秒数を無音で表示します
-[*] [b]管理者ツール[/b]：右クリックメニューで透明モードの切り替えや保護状態の確認ができます
-[/list]
-⚠️ 保護はゲームエンジンの制限を受けるため、完全無敵ではありません。噛まれてしまう主な原因はガイド（英語）にまとめています。
-📖 [b]保護の仕組み、サンドボックスオプション、既知の制限、よくある質問：[/b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3817838849]Safe Spawn Mod Guide: Protection, Settings & Known Limitations[/url]（英語）
+[h3]保護の秒数も、回数の上限も設定できる[/h3]
+新規キャラと既存キャラで、保護の秒数を別々に設定できます。マルチでは既存キャラが一定時間内に保護を受けられる回数も制限できるので、再ログインを繰り返して保護をもらい続けることを防げます。
 
-[h2]🔗 Minidoracat の MOD 一覧[/h2]
-すべての MOD を[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809297109]Minidoracat 全シリーズ コレクション[/url]にまとめています。必要なものを選んでサブスクライブしてください。
+[h3]管理者は右クリックで透明に[/h3]
+[img]https://images.steamusercontent.com/ugc/14177942060557246533/D9C57DDB0E22BBCFA3FD2A66C972DC4341BED69E/[/img]
+マルチプレイで地面を右クリックし、「SafeSpawn 管理ツール」→「透明モードを有効化」を選びます。向かってくるゾンビが止まり、一般プレイヤーからも見えなくなります。再ログインしても、自分で切るまで透明のままです。
 
-[h2]💬 報告と交流[/h2]
-[list]
-[*] [url=https://github.com/Minidoracat/MinidoracatSafeSpawnFor42/issues]GitHub Issues[/url]
-[*] [url=https://discord.gg/Gur2V67]Discord[/url]
-[/list]
+[h2]🚀 はじめ方[/h2]
+[olist]
+[*] [b]有効化：[/b]サブスクライブして MOD を有効にします。マルチではサーバー管理者がサーバーに追加します
+[*] [b]ゲームに入る：[/b]ログインかリスポーンで自動的に始まります。残り秒数は頭上の表示で確認できます
+[*] [b]調整（任意）：[/b]サンドボックスオプションの「セーフスポーン保護」で、秒数と回数の上限を変えられます
+[/olist]
 
-[h2]☕ 作者を応援[/h2]
-役に立ったら、このページに 👍 と GitHub に ⭐ をお願いします。より多くのプレイヤーに届きやすくなります。
-この MOD は今後もずっと無料で、ソースコードは GitHub で公開しています。気に入ったらコーヒーを一杯おごってください。支援はサーバーと MOD 開発に使います。
-[url=https://ko-fi.com/minidoracat][img]https://raw.githubusercontent.com/Minidoracat/workshop-resources/refs/heads/main/badges/badge_kofi.png[/img][/url] [url=https://github.com/Minidoracat/MinidoracatSafeSpawnFor42][img]https://raw.githubusercontent.com/Minidoracat/workshop-resources/refs/heads/main/badges/badge_github.png[/img][/url]
+[h2]❓ よくある質問[/h2]
+[b]対応しているゲームのバージョンは？[/b]現在の Build 42 安定版です。シングルもマルチも同じです。古いバージョンでは使えないので、先にゲームを更新してください。
+[b]保護中でも噛まれる？[/b]噛まれることはあります。近くに他のプレイヤーがいると、その人のゲーム側で動くゾンビにはあなたが見えます。シングルプレイではゾンビのターゲットから外れるだけで、ゾンビは近づいてきます。カウントダウン中に離れてください。
+[b]保護はどのくらい続く？[/b]初期設定では新規キャラが 60 秒、既存キャラが 30 秒です（現実時間）。サンドボックスオプションで、それぞれ 1～600 秒に変えられます。
+[b]ログイン時に「回数上限に達しました」と出る？[/b]サーバー管理者が保護の回数を制限しています。回復する時刻は頭上に表示されます。新規キャラと死亡後のリスポーンは制限されません。
+[b]透明モードのメニューは誰が使える？[/b]管理者・moderator・GM など、透明になる権限を持つ人だけです。一般プレイヤーには表示されません。
 
-[b]#safespawn #spawnprotection #スポーン保護 #Minidoracat[/b]
+[h2]➕ ほかにもあります[/h2]
+移動や攻撃をしても保護は途中で切れません；カウントダウンは文字だけなので、音でゾンビを呼びません；画面分割ではそれぞれ別にカウント；もともと透明だった人はそのままの状態を保ち、回数も減りません；管理者は現在の保護状態を確認できます。
+📖 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3817838849]詳しい説明：保護の開始と終了、サンドボックスオプション、既知の制限[/url]（英語）
+
+[h2]📦 任意MODと対応言語[/h2]
+対応言語：繁體中文、简体中文、English、日本語、한국어、Русский、Español、Português、Türkçe、Français、Polski、Deutsch（翻訳の問題はお知らせください）
+
+🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809297109]Minidoracat 全シリーズ[/url]｜[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3855020552]作者のサーバーのMODコレクション[/url]（台湾ホスト・PVE 専用）
+💬 [url=https://github.com/Minidoracat/MinidoracatSafeSpawnFor42/issues]不具合の報告（GitHub）[/url]｜[url=https://discord.gg/Gur2V67]Discord[/url]
+☕ 役に立ったら、このページで 👍 をお願いします。MODはずっと無料です。[url=https://ko-fi.com/minidoracat]コーヒーをおごる[/url]こともできます。
 
 Workshop ID: 3653490664
 Mod ID: MinidoracatSafeSpawn

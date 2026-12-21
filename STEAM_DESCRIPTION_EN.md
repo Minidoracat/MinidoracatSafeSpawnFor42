@@ -1,46 +1,46 @@
-[h1]🛡️ Minidoracat Safe Spawn[/h1]
-[h3]By Minidoracat[/h3]
+[b]Log in or respawn with a few seconds of protection, so you can walk away from the horde.[/b]
+It starts and ends by itself, with a countdown over your head.
 
-[hr][/hr]
+[img]https://images.steamusercontent.com/ugc/9958249178472819506/7EC9D80971E77225F2A0926B6C94FC815B6CB9F3/[/img]
+[i]Filmed in multiplayer: while the countdown runs, the zombies around him don't attack.[/i]
 
-Players get a short invisibility protection automatically when they log in or respawn, so you can safely take over your character and leave a dangerous spawn point.
+Required: no other mods | Singleplayer and multiplayer (in multiplayer the server must have it) | Safe to add or remove mid-save
 
-[h2]📦 Requirements[/h2]
-[list]
-[*] No other mods required; works in singleplayer and multiplayer, and in multiplayer the server must enable this mod
-[*] Supported version: Build 42.23.0+
-[*] [b]Add/remove mid-save:[/b] safe either way
-[*] [b]Languages:[/b] 繁體中文, 简体中文, English, 日本語, 한국어, Русский, Español, Português, Türkçe, Français, Polski, Deutsch (please report any translation issues)
-[/list]
+[h2]✨ What it does[/h2]
+[h3]The timer waits until you can move[/h3]
+Loading and connecting don't use up your protection, and a faster server clock doesn't shorten it. You aren't invincible, so use the countdown to get away from the horde.
 
-[h2]✨ Features[/h2]
-[list]
-[*] [b]Automatic protection[/b]: turns on at login or respawn and ends when the countdown runs out
-[*] [b]Break pursuit[/b]: zombies targeting you keep losing their target. In multiplayer this only affects zombies simulated by your game
-[*] [b]Real-time countdown[/b]: unaffected by the server's clock speed, starts after loading finishes
-[*] [b]Longer for new characters[/b]: both durations are adjustable in Sandbox Options
-[*] [b]Relog limit[/b]: server owners can cap how often returning characters get protection
-[*] [b]Clear status cues[/b]: semi-transparent character and a silent overhead countdown
-[*] [b]Admin tools[/b]: right-click menu to toggle invisibility or check protection status
-[/list]
-⚠️ Protection is limited by the game engine and isn't absolute; the common reasons you might still get bitten are covered in the guide.
-📖 [b]How protection works, Sandbox Options, known limitations & FAQ:[/b] [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3817838849]Safe Spawn Mod Guide: Protection, Settings & Known Limitations[/url]
+[h3]Server owners set the time and can limit repeat protection[/h3]
+New and returning characters each have their own duration. In multiplayer you can also cap how many times a returning character gets protected within a period, so nobody relogs over and over for it.
 
-[h2]🔗 More Minidoracat mods[/h2]
-All my mods are in the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809297109]Minidoracat Mods for B42 collection[/url] — pick what you need.
+[h3]Admins go invisible with a right-click[/h3]
+[img]https://images.steamusercontent.com/ugc/14177942060557246533/D9C57DDB0E22BBCFA3FD2A66C972DC4341BED69E/[/img]
+In multiplayer, right-click the ground → "SafeSpawn Admin Tools" → "Enable Invisibility". Zombies coming at you stop, and regular players can't see you. It stays on after you log back in, until you turn it off.
 
-[h2]💬 Feedback & community[/h2]
-[list]
-[*] [url=https://github.com/Minidoracat/MinidoracatSafeSpawnFor42/issues]GitHub Issues[/url]
-[*] [url=https://discord.gg/Gur2V67]Discord[/url]
-[/list]
+[h2]🚀 Getting started[/h2]
+[olist]
+[*] [b]Enable it:[/b] subscribe and enable the mod; in multiplayer the server owner adds it to the server
+[*] [b]Join the game:[/b] protection starts by itself after you log in or respawn; the text over your head shows the seconds left
+[*] [b]Adjust it (optional):[/b] the "Safe Spawn Protection" page in Sandbox Options has the durations and the limit
+[/olist]
 
-[h2]☕ Support the author[/h2]
-If this helped, a 👍 on this page and a ⭐ on GitHub help other players find it.
-The mod is free and always will be, and the source code is open on GitHub. If you enjoy it, consider buying me a coffee - tips go straight into servers and mod development.
-[url=https://ko-fi.com/minidoracat][img]https://raw.githubusercontent.com/Minidoracat/workshop-resources/refs/heads/main/badges/badge_kofi.png[/img][/url] [url=https://github.com/Minidoracat/MinidoracatSafeSpawnFor42][img]https://raw.githubusercontent.com/Minidoracat/workshop-resources/refs/heads/main/badges/badge_github.png[/img][/url]
+[h2]❓ Common questions[/h2]
+[b]Which game version do I need?[/b] The current stable Build 42 release, for both singleplayer and multiplayer. Older versions won't work, so please update the game first.
+[b]Can I still get bitten while protected?[/b] Yes, it can happen. If another player is close by, zombies handled by their game can still see you. In singleplayer, protection only makes zombies drop you as a target, so they still walk up to you. Use the countdown to get away.
+[b]How long does protection last?[/b] By default, 60 seconds for new characters and 30 for returning ones, in real time. Sandbox Options lets you set each from 1 to 600 seconds.
+[b]Why does it say the limit is reached?[/b] The server owner limits how often you get protection; the text over your head shows when you can get it again. New characters and respawns after death aren't limited.
+[b]Who can use the invisibility menu?[/b] Roles allowed to turn invisible, such as admin, moderator and GM. Regular players don't see the menu.
 
-[b]#safespawn #spawnprotection #Minidoracat[/b]
+[h2]➕ Also included[/h2]
+Moving or attacking doesn't end protection early; the countdown is text only, so it makes no noise that attracts zombies; split-screen players each get their own countdown; if you were already invisible, you stay that way and don't use up a protection; admins can check the current protection status.
+📖 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3817838849]Full guide: when protection starts and ends, sandbox options, known limitations[/url]
+
+[h2]📦 Optional mods and languages[/h2]
+Languages: 繁體中文, 简体中文, English, 日本語, 한국어, Русский, Español, Português, Türkçe, Français, Polski, Deutsch (please report any translation issues)
+
+🔗 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3809297109]All Minidoracat mods[/url] | [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3855020552]Mod collection of the author's server[/url] (hosted in Taiwan, pure PVE)
+💬 [url=https://github.com/Minidoracat/MinidoracatSafeSpawnFor42/issues]Report a problem (GitHub)[/url] | [url=https://discord.gg/Gur2V67]Discord[/url]
+☕ If it helps, please leave a 👍 on this page. The mod is always free; you can also [url=https://ko-fi.com/minidoracat]buy me a coffee[/url].
 
 Workshop ID: 3653490664
 Mod ID: MinidoracatSafeSpawn
