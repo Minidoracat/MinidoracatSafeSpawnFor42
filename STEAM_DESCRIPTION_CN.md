@@ -1,7 +1,7 @@
 [b]登录或重生后先有一段保护时间，让你从容离开丧尸堆。[/b]
 自动开始、自动结束，头顶会倒计时还剩几秒。
 
-[img]https://images.steamusercontent.com/ugc/9958249178472819506/7EC9D80971E77225F2A0926B6C94FC815B6CB9F3/[/img]
+[img]https://images.steamusercontent.com/ugc/17747614567963868623/6BB21606B5C2DDEA3D5E06D6CBE2D78EFB094D50/[/img]
 [i]多人游戏实拍：倒计时还没结束，走到身边的丧尸没有攻击他。[/i]
 
 必装：不需要其他 MOD｜单人、多人都能用（多人要装在服务器）｜中途加入、移除都可以
@@ -14,7 +14,7 @@
 新角色和旧角色可以分开设置秒数。多人游戏还能限制旧角色一段时间内最多保护几次，避免有人一直重登换保护。
 
 [h3]管理员点右键就能隐形[/h3]
-[img]https://images.steamusercontent.com/ugc/14177942060557246533/D9C57DDB0E22BBCFA3FD2A66C972DC4341BED69E/[/img]
+[img]https://images.steamusercontent.com/ugc/11182291014380397506/1098C779378AD03C581F8DEEB856E1D16CCB20FB/[/img]
 多人游戏里右键点地面 →「SafeSpawn 管理工具」→「开启隐形模式」，追过来的丧尸会停下来，普通玩家也看不到你。重新登录后还是隐形，直到你自己关掉。
 
 [h2]🚀 怎么开始[/h2]
