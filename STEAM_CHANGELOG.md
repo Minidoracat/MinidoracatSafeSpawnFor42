@@ -1,27 +1,19 @@
-[h1]Minidoracat Safe Spawn 42.23.0-1.8.3[/h1]
-[i]2026-12-14[/i]
+[h1]Minidoracat Safe Spawn 42.23.0-1.8.4[/h1]
+[i]2026-12-27[/i]
 
 [b]English summary[/b]
 [list]
-[*] Requires Project Zomboid 42.23.0 or later. Update the server and all players together. Existing saves, sandbox settings and protection-use records carry over.
-[*] Ending protection no longer turns an admin-granted invisibility into your own, and protection state from before death no longer carries over to your respawned character.
-[*] Singleplayer protection only clears zombie targets and leaves your invisibility settings alone. Zombies may still approach.
-[*] Controller and split-screen players each get their own countdown, starting once they enter the world. Login limits count per primary account and slot; renaming doesn't reset them.
-[*] New in-game mod list poster.
-[/list]
-
-[h3]🔄 變更[/h3]
-[list]
-[*] [b]支援 Project Zomboid 42.23.0[/b]：這版起需要 42.23.0 以上，伺服器與玩家請一起更新。舊存檔、沙盒設定與保護次數紀錄照常沿用，不必搬移。
-[*] [b]遊戲內 MOD 清單換上新封面[/b]：改成實機畫面，殭屍群從受保護的玩家面前走過。
+[*] Singleplayer: zombies now stop where they are while you're protected. They no longer walk up and surround you or bang on doors and windows, and they act normally again once protection ends.
+[*] Zombies already next to you stop but won't back off, so walk away before the countdown ends or they may bite right after it.
+[*] With mods that control zombies, such as Bandits, zombies may still creep closer, and Bandits enemies still attack you.
+[*] Multiplayer protection is unchanged.
 [/list]
 
 [h3]🔧 修正[/h3]
 [list]
-[*] [b]登入或重生的隱形保護[/b]：保護結束不會把管理員授予的隱形變成自己開的隱形，死亡前的保護狀態也不會帶到重生的角色。
-[*] [b]單人遊戲[/b]：只解除殭屍對你的鎖定，不會改動角色的隱形設定。殭屍仍可能靠近。
-[*] [b]手把與分割畫面[/b]：進入世界後才開始倒數，每個位置各自倒數；其他人加入、加入失敗或死亡，不再中斷你的保護。
+[*] [b]單人遊戲保護期間，殭屍還是會走過來圍住你[/b]：現在保護期間殭屍會停在原地，不走過來，也不敲門窗；保護結束後恢復正常。多人遊戲沒有改變。
 [list]
-[*] 多人登入次數按主帳號和分割畫面的位置分開計算，改名不會重設次數。
+[*] 已經貼在你身邊的殭屍會停住但不會退開，保護一結束就可能咬你，請趁倒數走遠。
+[*] 和 Bandits 這類會控制殭屍的 MOD 一起用時，殭屍可能還是會慢慢靠近，Bandits 的敵人也照樣會攻擊你。
 [/list]
 [/list]

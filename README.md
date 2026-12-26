@@ -9,7 +9,7 @@ Project Zomboid **Build 42** 安全重生保護模組。登入或重生後，暫
 | **名稱** | Minidoracat Safe Spawn |
 | **Mod ID** | `MinidoracatSafeSpawn` |
 | **Workshop ID** | [`3653490664`](https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664) |
-| **Mod 版本** | 42.23.0-1.8.3 |
+| **Mod 版本** | 42.23.0-1.8.4 |
 | **支援版本** | Build 42.23.0+（已對 42.23.0 完成 API 相容性稽核與實機回歸） |
 | **作者** | Minidoracat |
 | **架構** | client-server 混合（Lua） |
