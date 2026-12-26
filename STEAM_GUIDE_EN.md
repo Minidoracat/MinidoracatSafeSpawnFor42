@@ -49,9 +49,10 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [i]Multiplayer: zombies walk past the player during the countdown. To tell if you're still protected, check the countdown text overhead; looking see-through alone doesn't mean you are.[/i]
 [h3]What zombies do[/h3]
 [list]
+[*] [b]Singleplayer[/b]: zombies stop where they are. They don't walk up to you or bang on doors and windows, and go back to normal when protection ends.
 [*] [b]Multiplayer stealth[/b]: protection reduces the risk of zombies spotting you or hearing your footsteps. Use the countdown to get away from the horde.
-[*] [b]Targets cleared[/b]: any zombie that targets you keeps losing its target.
-[*] [b]Multiplayer[/b]: these effects apply to zombies simulated by your own game, which usually includes the ones around your spawn point. See "Known limitations" for the exceptions.
+[*] [b]Targets cleared in multiplayer[/b]: any zombie that targets you keeps losing its target.
+[*] [b]Multiplayer[/b]: the two effects above apply to zombies simulated by your own game, which usually includes the ones around your spawn point. See "Known limitations" for the exceptions.
 [*] [b]Only in your own game[/b]: spawn protection doesn't hide you or freeze your movement on other computers. In split-screen multiplayer, other players on the same computer may not see you until protection ends.
 [/list]
 [h3]Countdown hints[/h3]
@@ -95,8 +96,9 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 === ⚠️ Known limitations
 [list]
 [*] [b]Other players nearby[/b]: in multiplayer, if another player is right next to your spawn point, zombies simulated by their game aren't affected by your protection and may still notice and attack you.
-[*] [b]Weaker in singleplayer[/b]: protection only clears zombie targets and leaves your saved invisibility settings alone. Zombies can still see you and approach.
-[*] [b]Movement traits[/b]: only protection that makes you invisible lets you temporarily ignore terrain and tree slowdown and pass through other characters. Clearing zombie targets alone in singleplayer doesn't change movement.
+[*] [b]Zombies already next to you in singleplayer[/b]: they stop, but they don't back off, and may bite as soon as protection ends. Get away during the countdown.
+[*] [b]Mods that control zombies in singleplayer[/b]: with mods such as Bandits, zombies may still creep toward you, and Bandits enemies can still attack you.
+[*] [b]Movement traits[/b]: only protection that makes you invisible lets you temporarily ignore terrain and tree slowdown and pass through other characters. Singleplayer protection doesn't make you invisible, so movement stays the same.
 [/list]
 === ❓ FAQ
 [h3]I still get bitten or attacked during protection?[/h3]
@@ -105,7 +107,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3653490664
 [*] If it still happens on the latest version, common causes are:
 [list]
 [*] Another player is nearby and the attacking zombie is simulated by their game (see "Known limitations").
-[*] You're in singleplayer, where protection only clears targets (see "Known limitations").
 [*] Protection has already ended: check whether "Spawn protection ended" appeared overhead.
 [*] The server doesn't have this mod enabled, or the server owner turned off "Enable Ghost on Spawn".
 [/list]

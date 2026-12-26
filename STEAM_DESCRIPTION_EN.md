@@ -26,7 +26,7 @@ In multiplayer, right-click the ground → "SafeSpawn Admin Tools" → "Enable I
 
 [h2]❓ Common questions[/h2]
 [b]Which game version do I need?[/b] The current stable Build 42 release, for both singleplayer and multiplayer. Older versions won't work, so please update the game first.
-[b]Can I still get bitten while protected?[/b] Yes, it can happen. If another player is close by, zombies handled by their game can still see you. In singleplayer, protection only makes zombies drop you as a target, so they still walk up to you. Use the countdown to get away.
+[b]Can I still get bitten while protected?[/b] In multiplayer it can happen: if another player is close by, zombies handled by their game can still see you. In singleplayer, zombies stop where they are, but they attack as usual once the countdown ends, and any already next to you won't back off. Use the countdown to get away.
 [b]How long does protection last?[/b] By default, 60 seconds for new characters and 30 for returning ones, in real time. Sandbox Options lets you set each from 1 to 600 seconds.
 [b]Why does it say the limit is reached?[/b] The server owner limits how often you get protection; the text over your head shows when you can get it again. New characters and respawns after death aren't limited.
 [b]Who can use the invisibility menu?[/b] Roles allowed to turn invisible, such as admin, moderator and GM. Regular players don't see the menu.

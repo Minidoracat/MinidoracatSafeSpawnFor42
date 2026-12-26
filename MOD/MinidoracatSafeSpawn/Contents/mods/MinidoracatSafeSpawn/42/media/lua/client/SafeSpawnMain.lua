@@ -66,6 +66,9 @@ local slots = {}  -- 每個本機位置有獨立的角色、倒數和待回覆�
 local requestId = 0  -- 同一連線的角色共用 OnServerCommand
 local gameStarted = false
 local NEW_CHAR_HOURS = 0.1
+-- 單人保護期間由本 MOD 停住的殭屍，分割畫面共用一份。要用強參考：引擎回收重用殭屍時不清 useless
+-- （IsoZombie.java:4356-4460，42.23.0），漏還原的會一直不動。離開世界時引擎會丟掉整個回收池，不會帶到下一個存檔。
+local heldZombies = {}
 
 -- 保留原有探針讀取的狀態；角色相關數值代表第 0 槽。
 newGhostTime = 60  -- 新角色保護秒數（現實時間）
@@ -100,12 +103,41 @@ local function setAdminState(s, value)
     if s.index == 0 then adminGhostToggle = value end
 end
 
+-- 單人不能隱形，殭屍在世界更新時就重新鎖定玩家，早於 OnTick；只清目標擋不住牠們走過來。
+-- useless 的殭屍不找目標、不回應聲音，但已經在走、撲、敲門窗的不會停，翻窗翻欄後也會重新找路，所以每 tick 補停。
+-- 別的 MOD 已經設成 useless 的不碰，也就不會還原到牠們。
+local function holdZombie(zombie)
+    local fresh = not zombie:isUseless()
+    if fresh then
+        heldZombies[zombie] = true
+        zombie:setUseless(true)
+    elseif not heldZombies[zombie] then
+        return
+    end
+    if fresh or zombie:getTarget() or zombie:getThumpTarget()
+        or zombie:getVariableBoolean("bMoving") or zombie:getVariableBoolean("bPathfind") then
+        zombie:setTarget(nil)
+        zombie:setThumpTarget(nil)
+        zombie:setPath2(nil)
+        zombie:setVariable("bPathfind", false)
+        zombie:setVariable("bMoving", false)
+    end
+end
+
+-- 到期、死亡、換角色、離線都會走到這裡：最後一位保護結束就還原停住的殭屍。
 local function reconcileGhostState()
     spawnProtectActive = slots[0] ~= nil and slots[0].active
     enterGhost = spawnProtectActive
-    local active = false
+    local active, protecting = false, false
     for _, s in pairs(slots) do
-        if s.active or s.retryAt then active = true; break end
+        if s.active or s.retryAt then active = true end
+        if s.endMs then protecting = true end
+    end
+    if not protecting then
+        for zombie in pairs(heldZombies) do
+            pcall(function() zombie:setUseless(false) end)
+        end
+        heldZombies = {}
     end
     if active == isOnTickRegistered then return end
     if active then Events.OnTick.Add(OnGhostTick) else Events.OnTick.Remove(OnGhostTick) end
@@ -119,7 +151,7 @@ end
 -- 額外旗標只由伺服器下發；本人開關會被原版面板送回，不能拿來做暫時保護。
 local function applyOverlay(s)
     local player = s.player
-    if not isClient() then return true end -- 單機會存本機角色，僅清目標
+    if not isClient() then return true end -- 單機會存本機角色，改停住殭屍（holdZombie）
     if not player:isExtraInfoFlagSet(CheatType.INVISIBLE) then
         player:setExtraInfoFlag(CheatType.INVISIBLE, true)
         s.borrowedExtra = true
@@ -249,9 +281,9 @@ local function tickPlayer(s, now)
 
     pcall(function() curPlayer:setAlpha(s.index, 0.5) end)
 
-    -- 只清除正鎖定本玩家的目標。單機只靠這層保護。
-    -- 不對整個 cell 的每隻殭屍呼叫 setTarget(nil)：效果相同，但避免每 tick 對大量無關殭屍
-    -- 呼叫 setTarget 並觸發 networkAi.extraUpdate。
+    -- 多人只清除正鎖定本玩家的目標：不對整個 cell 的每隻殭屍呼叫 setTarget(nil)，效果相同，但避免每 tick
+    -- 對大量無關殭屍呼叫 setTarget 並觸發 networkAi.extraUpdate。useless 會同步給其他玩家，只在單人用。
+    local multiplayer = isClient()
     pcall(function()
         local cell = curPlayer:getCell()
         if not cell then return end
@@ -259,8 +291,12 @@ local function tickPlayer(s, now)
         if not zombies then return end
         for i = 0, zombies:size() - 1 do
             local zombie = zombies:get(i)
-            if zombie and zombie:getTarget() == curPlayer then
-                zombie:setTarget(nil)
+            if zombie then
+                if not multiplayer then
+                    holdZombie(zombie)
+                elseif zombie:getTarget() == curPlayer then
+                    zombie:setTarget(nil)
+                end
             end
         end
     end)
